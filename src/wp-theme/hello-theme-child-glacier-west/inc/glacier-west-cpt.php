@@ -84,6 +84,39 @@ add_filter( 'get_terms_args', function ( $args, $taxonomies ) {
 	return $args;
 }, 10, 2 );
 
+// Loop Grid "Load more" pagination on the /projects/ and /services/ pages.
+// The project/service CPTs use the same slugs as those pages, so /projects/2/ was read as a project named "2" (404).
+// Send numeric segments to the page's pagination instead (no project/service should have a purely numeric slug).
+add_action( 'init', function () {
+	foreach ( array( 'projects', 'services' ) as $page ) {
+		add_rewrite_rule( '^' . $page . '/([0-9]+)/?$', 'index.php?pagename=' . $page . '&page=$matches[1]', 'top' );
+		add_rewrite_rule( '^' . $page . '/page/([0-9]+)/?$', 'index.php?pagename=' . $page . '&paged=$matches[1]', 'top' );
+	}
+	if ( 1 !== (int) get_option( 'gw_page_pagination_rules_v1' ) ) { // one-time flush so the rules work without visiting Permalinks
+		flush_rewrite_rules( false );
+		update_option( 'gw_page_pagination_rules_v1', 1, false );
+	}
+}, 20 );
+
+// Elementor Pro bug: its refresh endpoints (Taxonomy Filter → /elementor-pro/v1/refresh-loop) only accept 7-character
+// widget IDs, but grids built from imported templates can have 8-character IDs → 400 "Invalid parameter(s): widget_id".
+// Relax that one check to 7–8 letters/numbers. See github.com/elementor/elementor/issues/27614.
+add_filter( 'rest_endpoints', function ( $endpoints ) {
+	foreach ( $endpoints as $route => $handlers ) {
+		if ( 0 !== strpos( $route, '/elementor-pro/v1/refresh-' ) || ! is_array( $handlers ) ) {
+			continue;
+		}
+		foreach ( $handlers as $i => $handler ) {
+			if ( is_array( $handler ) && isset( $handler['args']['widget_id'] ) ) {
+				$endpoints[ $route ][ $i ]['args']['widget_id']['validate_callback'] = function ( $id ) {
+					return is_string( $id ) && 1 === preg_match( '/^[a-zA-Z0-9]{7,8}$/', $id );
+				};
+			}
+		}
+	}
+	return $endpoints;
+} );
+
 /* ---------------------------------------------------------------------------------------------
  * 3. Elementor Loop Grid query hooks (Loop Grid → Query → Query ID)
  * ------------------------------------------------------------------------------------------- */
@@ -257,9 +290,9 @@ function gw_rows( $name, $post_id ) {
 	return is_array( $v ) ? array_values( array_filter( $v, 'is_array' ) ) : array();
 }
 
-// [gw_list field="gw_includes" cols="2"] – bullet list from a one-column repeater (sub field "item").
+// [gw_list field="gw_includes" cols="2" theme="dark"] – bullet list from a one-column repeater (sub field "item"); theme="dark" for navy sections.
 add_shortcode( 'gw_list', function ( $atts ) {
-	$atts  = shortcode_atts( array( 'field' => 'gw_includes', 'sub' => 'item', 'cols' => '1', 'size' => '', 'post_id' => '' ), $atts );
+	$atts  = shortcode_atts( array( 'field' => 'gw_includes', 'sub' => 'item', 'cols' => '1', 'size' => '', 'theme' => '', 'post_id' => '' ), $atts );
 	$rows  = gw_rows( $atts['field'], gw_sc_post_id( $atts ) );
 	$items = array();
 	foreach ( $rows as $r ) {
@@ -273,7 +306,7 @@ add_shortcode( 'gw_list', function ( $atts ) {
 	}
 	$cols   = max( 1, min( 2, (int) $atts['cols'] ) );
 	$chunks = 2 === $cols ? array_chunk( $items, (int) ceil( count( $items ) / 2 ) ) : array( $items ); // column-major like the design
-	$out    = '<div class="gw-list gw-list--cols-' . $cols . ( 'sm' === $atts['size'] ? ' gw-list--compact' : '' ) . '">';
+	$out    = '<div class="gw-list gw-list--cols-' . $cols . ( 'sm' === $atts['size'] ? ' gw-list--compact' : '' ) . ( 'dark' === $atts['theme'] ? ' gw-list--dark' : '' ) . '">';
 	foreach ( $chunks as $chunk ) {
 		$out .= '<ul>';
 		foreach ( $chunk as $item ) {
@@ -536,7 +569,7 @@ add_shortcode( 'gw_testimonials', function ( $atts ) {
 	$total = count( $posts );
 	$out   = '<div class="gw-tcarousel" data-gw-tcarousel><div class="gw-tcarousel__track">';
 	foreach ( $posts as $i => $p ) {
-		$mod   = 0 === $i ? ' gw-tcard-slide--navy' : ( 1 === $i ? ' gw-tcard-slide--blue' : '' );
+		$mod   = ''; // all slides white; blue only on hover (see .gw-tcard-slide:hover)
 		$quote = wpautop( esc_html( trim( wp_strip_all_tags( (string) get_field( 'gw_quote', $p->ID ) ) ) ) );
 		$out  .= '<article class="gw-tcard-slide' . $mod . '">'
 			. $qsvg

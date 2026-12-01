@@ -27,18 +27,8 @@
     "_title": "Service card image right",
     "flex_direction": "column",
     "flex_align_items": "center",
-    "css_classes": "gw-sec gw-card-link",
-    "custom_css": "/* Pill buttons for all homepage sections (needs Elementor Pro Custom CSS). Not scoped, so it styles every .gw-pill on the page. */\n.gw-pill .elementor-button { display: inline-flex; align-items: center; min-height: 52px; transition: opacity .3s; }\n.gw-pill .elementor-button:hover { opacity: .85; }\n.gw-pill .elementor-button-content-wrapper { align-items: center; }\n.gw-pill .elementor-button-icon svg { width: 16px; height: auto; }\n.gw-pill--primary .elementor-button-icon, .gw-pill--light .elementor-button-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; }\n.gw-pill--primary .elementor-button-icon { background: #FFFFFF; }\n.gw-pill--light .elementor-button-icon { background: #0074BE; }\n/* Glacier West overflow safety, 980-1440px (Elementor Pro Custom CSS). Mirrors the _laptop values, so it also works\n   when the Laptop breakpoint is NOT enabled in Site Settings > Layout > Breakpoints. Scoped to .gw-sec sections only. */\n.gw-sec .e-con, .gw-sec .elementor-widget { min-width: 0; }\n.gw-sec .elementor-heading-title, .gw-sec .elementor-widget-text-editor { overflow-wrap: break-word; }\n@media (min-width: 1025px) and (max-width: 1366px) {\n  .gw-sec > .gw-inner { padding-left: 48px !important; padding-right: 48px !important; }\n  .gw-sec .gw-gap-lg { column-gap: 40px !important; }\n  .gw-sec .gw-wwb-panel { margin-right: -48px !important; padding: 96px 48px 56px 32px !important; }\n  .gw-sec .gw-pad-lg { padding-left: 48px !important; padding-right: 48px !important; }\n  .gw-sec .gw-fs-xl .elementor-heading-title, .gw-sec .gw-fs-xl.elementor-widget-text-editor, .gw-sec .gw-fs-xl .elementor-widget-container { font-size: 52px !important; line-height: 1.05 !important; }\n  .gw-sec .gw-fs-lg .elementor-heading-title, .gw-sec .gw-fs-lg.elementor-widget-text-editor, .gw-sec .gw-fs-lg .elementor-widget-container { font-size: 44px !important; line-height: 1.2 !important; }\n  .gw-sec .gw-fs-md .elementor-heading-title, .gw-sec .gw-fs-md.elementor-widget-text-editor, .gw-sec .gw-fs-md .elementor-widget-container { font-size: 40px !important; }\n}\n/* tags filled by a shortcode get the cyan marker here */\n.gw-tag-sc p::before { content: \"\\25B2\"; color: #00CBFA; font-size: 11px; margin-right: 10px; }\n",
-    "html_tag": "a",
-    "link": {
-     "url": "#",
-     "is_external": "",
-     "nofollow": "",
-     "custom_attributes": ""
-    },
-    "__dynamic__": {
-     "link": "[elementor-tag id=\"aebf895\" name=\"post-url\" settings=\"%7B%7D\"]"
-    }
+    "css_classes": "gw-sec",
+    "custom_css": "/* Pill buttons for all homepage sections (needs Elementor Pro Custom CSS). Not scoped, so it styles every .gw-pill on the page. */\n.gw-pill .elementor-button { display: inline-flex; align-items: center; min-height: 52px; transition: opacity .3s; }\n.gw-pill .elementor-button:hover { opacity: .85; }\n.gw-pill .elementor-button-content-wrapper { align-items: center; }\n.gw-pill .elementor-button-icon svg { width: 16px; height: auto; }\n.gw-pill--primary .elementor-button-icon, .gw-pill--light .elementor-button-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; }\n.gw-pill--primary .elementor-button-icon { background: #FFFFFF; }\n.gw-pill--light .elementor-button-icon { background: #0074BE; }\n/* Glacier West overflow safety, 980-1440px (Elementor Pro Custom CSS). Mirrors the _laptop values, so it also works\n   when the Laptop breakpoint is NOT enabled in Site Settings > Layout > Breakpoints. Scoped to .gw-sec sections only. */\n.gw-sec .e-con, .gw-sec .elementor-widget { min-width: 0; }\n.gw-sec .elementor-heading-title, .gw-sec .elementor-widget-text-editor { overflow-wrap: break-word; }\n@media (min-width: 1025px) and (max-width: 1366px) {\n  .gw-sec > .gw-inner { padding-left: 48px !important; padding-right: 48px !important; }\n  .gw-sec .gw-gap-lg { column-gap: 40px !important; }\n  .gw-sec .gw-wwb-panel { margin-right: -48px !important; padding: 96px 48px 56px 32px !important; }\n  .gw-sec .gw-pad-lg { padding-left: 48px !important; padding-right: 48px !important; }\n  .gw-sec .gw-fs-xl .elementor-heading-title, .gw-sec .gw-fs-xl.elementor-widget-text-editor, .gw-sec .gw-fs-xl .elementor-widget-container { font-size: 52px !important; line-height: 1.05 !important; }\n  .gw-sec .gw-fs-lg .elementor-heading-title, .gw-sec .gw-fs-lg.elementor-widget-text-editor, .gw-sec .gw-fs-lg .elementor-widget-container { font-size: 44px !important; line-height: 1.2 !important; }\n  .gw-sec .gw-fs-md .elementor-heading-title, .gw-sec .gw-fs-md.elementor-widget-text-editor, .gw-sec .gw-fs-md .elementor-widget-container { font-size: 40px !important; }\n}\n/* tags filled by a shortcode get the cyan marker here */\n.gw-tag-sc p::before { content: \"\\25B2\"; color: #00CBFA; font-size: 11px; margin-right: 10px; }\n"
    },
    "elements": [
     {
@@ -278,7 +268,8 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"82d9f17a\" name=\"acf-text\" settings=\"%7B%22key%22%3A%22field_svc_gw_card_title%3Agw_card_title%22%7D\"]"
+             "title": "[elementor-tag id=\"82d9f17a\" name=\"acf-text\" settings=\"%7B%22key%22%3A%22field_svc_gw_card_title%3Agw_card_title%22%7D\"]",
+             "link": "[elementor-tag id=\"75f9010\" name=\"post-url\" settings=\"%7B%7D\"]"
             },
             "typography_font_size_laptop": {
              "unit": "px",
@@ -290,7 +281,13 @@
              "size": 53,
              "sizes": []
             },
-            "_css_classes": "gw-fs-lg"
+            "_css_classes": "gw-fs-lg",
+            "link": {
+             "url": "#",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
            },
            "elements": [],
            "widgetType": "heading"
@@ -407,12 +404,11 @@
            "elType": "widget",
            "isInner": false,
            "settings": {
-            "_title": "Btn Learn More (div, card is the link)",
-            "html": "<span class=\"elementor-button gw-faux-btn__el\"><span class=\"elementor-button-content-wrapper\"><span class=\"elementor-button-text\">Learn More</span><span class=\"elementor-button-icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"11\" height=\"10\" viewBox=\"0 0 11 10\" fill=\"none\" aria-hidden=\"true\"><path d=\"M0.75 4.75H9.75M5.75 8.75L9.75 4.75L5.75 0.75\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#0074BE\"></path></svg></span></span></span>",
-            "_css_classes": "gw-faux-btn gw-faux-btn--pill gw-pill gw-pill--primary gw-btn-sweep"
+            "_title": "Btn View {card title} (link)",
+            "shortcode": "[gw_service_cta prefix=\"View\" link=\"yes\"]"
            },
            "elements": [],
-           "widgetType": "html"
+           "widgetType": "shortcode"
           }
          ]
         }
@@ -468,15 +464,22 @@
          "sizes": []
         },
         "_element_width_tablet": "inherit",
-        "link_to": "none",
+        "link_to": "custom",
         "__dynamic__": {
-         "image": "[elementor-tag id=\"683a08e9\" name=\"post-featured-image\" settings=\"%7B%22fallback%22%3A%7B%22url%22%3A%22https%3A%2F%2Fwordpress-1619480-6775513.cloudwaysapps.com%2Fwp-content%2Fuploads%2F2026%2F11%2F7ef9018188bc4ccc14223b6ff780f82667cf4c61.webp%22%2C%22id%22%3A105%7D%7D\"]"
+         "image": "[elementor-tag id=\"683a08e9\" name=\"post-featured-image\" settings=\"%7B%22fallback%22%3A%7B%22url%22%3A%22https%3A%2F%2Fwordpress-1619480-6775513.cloudwaysapps.com%2Fwp-content%2Fuploads%2F2026%2F11%2F7ef9018188bc4ccc14223b6ff780f82667cf4c61.webp%22%2C%22id%22%3A105%7D%7D\"]",
+         "link": "[elementor-tag id=\"c6e5926\" name=\"post-url\" settings=\"%7B%7D\"]"
         },
         "_flex_size": "custom",
         "_flex_grow": 0,
         "_flex_shrink": 0,
         "_element_width_mobile": "inherit",
-        "_css_classes": "gw-card-img"
+        "_css_classes": "gw-card-img",
+        "link": {
+         "url": "#",
+         "is_external": "",
+         "nofollow": "",
+         "custom_attributes": ""
+        }
        },
        "elements": [],
        "widgetType": "image"

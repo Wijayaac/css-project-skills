@@ -335,12 +335,12 @@
             "new_lines": ""
         },
         {
-            "key": "field_prj_gw_stats",
-            "label": "Stats",
-            "name": "gw_stats",
+            "key": "field_prj_gw_highlights",
+            "label": "Highlights",
+            "name": "gw_highlights",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "",
+            "instructions": "One highlight per row, e.g. \"132,000 SF\" or \"Delivered for under $120/SF\". Shown as a 2-column bullet list.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -349,63 +349,19 @@
                 "id": ""
             },
             "layout": "table",
-            "button_label": "Add Stat",
-            "max": 4,
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add Highlight",
+            "rows_per_page": 20,
             "sub_fields": [
                 {
-                    "key": "field_prj_gw_stats_label",
-                    "label": "Label",
-                    "name": "label",
+                    "key": "field_prj_gw_highlights_item",
+                    "label": "Highlight",
+                    "name": "item",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "e.g. \"Cloverdale\" → shown as \"01 · Cloverdale\"",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "parent_repeater": "field_prj_gw_stats"
-                },
-                {
-                    "key": "field_prj_gw_stats_value",
-                    "label": "Value",
-                    "name": "value",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "e.g. 429,000 / ~30,000 / -28°C",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "parent_repeater": "field_prj_gw_stats"
-                },
-                {
-                    "key": "field_prj_gw_stats_unit",
-                    "label": "Unit",
-                    "name": "unit",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "e.g. Sq. Ft.",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "parent_repeater": "field_prj_gw_stats"
-                },
-                {
-                    "key": "field_prj_gw_stats_text",
-                    "label": "Text",
-                    "name": "text",
-                    "aria-label": "",
-                    "type": "textarea",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -414,9 +370,12 @@
                         "class": "",
                         "id": ""
                     },
-                    "parent_repeater": "field_prj_gw_stats",
-                    "rows": 2,
-                    "new_lines": ""
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "132,000 SF",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_prj_gw_highlights"
                 }
             ]
         },
@@ -777,5 +736,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794303686
+    "modified": 1796140102
 }

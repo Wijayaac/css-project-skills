@@ -900,7 +900,7 @@
     "flex_direction": "column",
     "flex_align_items": "center",
     "overflow": "hidden",
-    "css_classes": "gw-sec gw-if-gw_stats",
+    "css_classes": "gw-sec gw-if-gw_highlights",
     "background_background": "classic",
     "background_color": "#001828"
    },
@@ -1187,7 +1187,7 @@
          "elType": "widget",
          "isInner": false,
          "settings": {
-          "_title": "Project Stats intro",
+          "_title": "Project Stats intro [custom class]",
           "editor": "<p>A track record of large, multi-phase facilities.</p>",
           "text_color": "rgba(255,255,255,0.85)",
           "typography_typography": "custom",
@@ -1220,7 +1220,8 @@
           },
           "_flex_size": "custom",
           "_flex_grow": 0,
-          "_flex_shrink": 0
+          "_flex_shrink": 0,
+          "_css_classes": "gw-if-gw_hl_intro"
          },
          "elements": [],
          "widgetType": "text-editor"
@@ -1232,8 +1233,8 @@
        "elType": "widget",
        "isInner": false,
        "settings": {
-        "_title": "Project stats",
-        "shortcode": "[gw_stats]",
+        "_title": "Project highlights list",
+        "shortcode": "[gw_list field=\"gw_highlights\" cols=\"2\" theme=\"dark\"]",
         "_element_width": "inherit"
        },
        "elements": [],
