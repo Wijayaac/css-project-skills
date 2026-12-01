@@ -55,8 +55,8 @@
 }
 
 .gw-list--compact li {
-	font-size: 14px;
-	line-height: 21px;
+	font-size: 16px;
+	line-height: 24px;
 }
 
 @media (max-width: 767px) {
@@ -111,7 +111,7 @@
 }
 
 .gw-stat__unit {
-	font-size: 14px;
+	font-size: 16px;
 	line-height: 20px;
 	letter-spacing: 0;
 	vertical-align: middle;
@@ -286,13 +286,14 @@
 .gw-faq__a {
 	padding-top: 12px;
 	max-width: 520px;
-	font-size: 14px;
-	line-height: 21px;
-	color: #8A8A8A;
+	font-size: 16px;
+	line-height: 24px;
+	color: var(--e-global-color-accent);
 }
 
 .gw-faq__a p {
 	margin: 0;
+	color: var(--e-global-color-secondary);
 }
 
 @media (max-width: 1024px) {
@@ -332,16 +333,16 @@
 }
 
 .gw-details dt {
-	font-size: 14px;
-	line-height: 21px;
+	font-size: 16px;
+	line-height: 24px;
 	color: #8A8A8A;
 	font-weight: 400;
 }
 
 .gw-details dd {
 	margin: 0;
-	font-size: 14px;
-	line-height: 21px;
+	font-size: 16px;
+	line-height: 24px;
 	color: #000;
 }
 
@@ -533,8 +534,8 @@
 .gw-tfeat__body {
 	margin: 0 0 28px;
 	color: #000;
-	font-size: 14px;
-	line-height: 21px;
+	font-size: 16px;
+	line-height: 24px;
 }
 
 .gw-tfeat__body p {
@@ -703,8 +704,8 @@
 	position: relative;
 	z-index: 1;
 	padding-top: 22px;
-	font-size: 14px;
-	line-height: 21px;
+	font-size: 16px;
+	line-height: 24px;
 }
 
 .gw-tcard-slide__body p {

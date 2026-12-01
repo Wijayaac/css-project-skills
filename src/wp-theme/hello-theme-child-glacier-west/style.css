@@ -35,6 +35,8 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 .caption-triangle {
 	display: inline-flex;
 	align-items: center;
+	border-width: 2px !important;
+	border-radius: 1000px !important;
 	gap: 0px;
 }
 

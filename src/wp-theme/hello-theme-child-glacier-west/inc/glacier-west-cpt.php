@@ -621,6 +621,25 @@ add_action( 'enqueue_block_assets', function () {
 /* ---------------------------------------------------------------------------------------------
  * 8. Careers – see inc/glacier-west-careers.php.
  * ------------------------------------------------------------------------------------------- */
+// [gw_service_cta] – "Explore {service}" pill button for the service loop cards (left + right) and anywhere in a
+// service context. Built in PHP because Elementor strips the arrow <svg> from dynamic-tag Before/After text.
+// Attributes: prefix="Explore" | title="" (overrides gw_card_title, then post title) | variant="primary|light" | color="#0074BE" (arrow) | post_id="" | link="no|yes".
+// link="no" (default) renders a non-link <span> button, for cards whose container is already a link (no nested <a>).
+add_shortcode( 'gw_service_cta', function ( $atts ) {
+	$atts  = shortcode_atts( array( 'prefix' => 'Explore', 'title' => '', 'variant' => 'primary', 'color' => '#0074BE', 'post_id' => '', 'link' => 'no' ), $atts );
+	$id    = gw_sc_post_id( $atts );
+	$card  = function_exists( 'get_field' ) ? trim( (string) get_field( 'gw_card_title', $id ) ) : '';
+	$title = '' !== $atts['title'] ? $atts['title'] : ( '' !== $card ? $card : get_the_title( $id ) );
+	$label = trim( $atts['prefix'] . ' ' . $title );
+	$var   = in_array( $atts['variant'], array( 'primary', 'light' ), true ) ? $atts['variant'] : 'primary';
+	$arrow = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="10" viewBox="0 0 11 10" fill="none" aria-hidden="true" focusable="false"><path d="M0.75 4.75H9.75M5.75 8.75L9.75 4.75L5.75 0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="' . esc_attr( $atts['color'] ) . '"></path></svg>';
+	$open  = 'yes' === $atts['link'] ? '<a class="elementor-button gw-faux-btn__el" href="' . esc_url( get_permalink( $id ) ) . '">' : '<span class="elementor-button gw-faux-btn__el">';
+	$close = 'yes' === $atts['link'] ? '</a>' : '</span>';
+	return '<span class="gw-service-cta gw-faux-btn' . ( 'primary' === $var ? ' gw-faux-btn--pill' : '' ) . ' gw-btn-sweep gw-pill gw-pill--' . esc_attr( $var ) . '">' . $open
+		. '<span class="elementor-button-content-wrapper"><span class="elementor-button-text">' . esc_html( $label ) . '</span>'
+		. '<span class="elementor-button-icon">' . $arrow . '</span></span>' . $close . '</span>';
+} );
+
 if ( file_exists( __DIR__ . '/glacier-west-careers.php' ) ) {
 	require_once __DIR__ . '/glacier-west-careers.php';
 }

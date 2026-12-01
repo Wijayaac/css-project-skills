@@ -262,12 +262,12 @@
 }
 
 :is(.elementor-widget-toggle .elementor-toggle, .elementor-widget-accordion .elementor-accordion) {
-	border-top: 1px solid rgba(138, 138, 138, 0.35);
+	border-top: 2px solid rgba(138, 138, 138, 0.35);
 }
 
 :is(.elementor-widget-toggle .elementor-toggle .elementor-toggle-item, .elementor-widget-accordion .elementor-accordion .elementor-accordion-item) {
 	border: 0;
-	border-bottom: 1px solid rgba(138, 138, 138, 0.35);
+	border-bottom: 2px solid rgba(138, 138, 138, 0.35);
 }
 
 :is(.elementor-widget-toggle .elementor-toggle, .elementor-widget-accordion .elementor-accordion) .elementor-tab-content {
@@ -625,8 +625,8 @@
 	padding: 0 !important;
 	border: 0 !important;
 	margin: 0 !important;
-	font-size: 14px;
-	line-height: 21px;
+	font-size: 16px;
+	line-height: 24px;
 	color: #8A8A8A;
 }
 
@@ -796,6 +796,7 @@
 	color: #001828 !important;
 	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
+
 .single-post .elementor-widget-share-buttons .elementor-share-btn__icon {
 	width: 100% !important;
 	height: 100% !important;
@@ -805,11 +806,13 @@
 	margin: 0 !important;
 	color: inherit !important;
 }
+
 .single-post .elementor-widget-share-buttons .elementor-share-btn__icon svg {
 	width: 16px !important;
 	height: 16px !important;
 	fill: currentColor !important;
 }
+
 .single-post .elementor-widget-share-buttons .elementor-share-btn:hover {
 	background-color: #0074BE !important;
 	border-color: #0074BE !important;
@@ -862,6 +865,12 @@ a.gw-card-link {
 	cursor: pointer;
 }
 
+@media (min-width: 992px) {
+	a.gw-card-link {
+		height: 100%;
+	}
+}
+
 a.gw-card-link:focus-visible {
 	outline: 2px solid #00CBFA;
 	outline-offset: 4px;
@@ -910,7 +919,7 @@ a.gw-card-link:focus-visible {
 
 /* text link, blue arrow circle (project cards) */
 .gw-faux-btn--link .elementor-button {
-	padding: 0;
+	padding: 0 !important;
 	background: transparent;
 	color: #FFFFFF;
 }
@@ -974,44 +983,124 @@ a.gw-card-link:focus-visible {
 /* ---------------------------------------------------------------------------------------------
    Project card button: plain containers (label + 32px blue circle + white arrow image).
    --------------------------------------------------------------------------------------------- */
-.e-con.gw-card-btn { --width: auto; width: auto; flex: 0 0 auto; align-self: flex-start; }
-.e-con.gw-card-btn__icon { --width: 32px; width: 32px; height: 32px; min-height: 32px; flex: 0 0 32px; transition: background-color .35s ease; }
-.gw-card-btn__arrow, .gw-card-btn__arrow .elementor-widget-container { display: flex; line-height: 0; }
-.gw-card-btn__arrow img { width: 12px; height: auto; transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+.e-con.gw-card-btn {
+	--width: auto;
+	width: auto;
+	flex: 0 0 auto;
+	align-self: flex-start;
+}
+
+.e-con.gw-card-btn__icon {
+	--width: 32px;
+	width: 32px;
+	height: 32px;
+	min-height: 32px;
+	flex: 0 0 32px;
+	transition: background-color .35s ease;
+}
+
+.gw-card-btn__arrow,
+.gw-card-btn__arrow .elementor-widget-container {
+	display: flex;
+	line-height: 0;
+}
+
+.gw-card-btn__arrow img {
+	width: 12px;
+	height: auto;
+	transition: transform .45s cubic-bezier(.65, 0, .35, 1);
+}
 
 /* ---------------------------------------------------------------------------------------------
    Arrow circles: on hover the arrow turns to the diagonal (like the open item) and the circle fills.
    --------------------------------------------------------------------------------------------- */
 .gw-wwb-panel .elementor-widget-icon .elementor-icon,
-.gw-arrow-circle .elementor-icon { transition: background-color .35s ease, border-color .35s ease; }
+.gw-arrow-circle .elementor-icon {
+	transition: background-color .35s ease, border-color .35s ease;
+}
+
 .gw-wwb-panel .elementor-widget-icon .elementor-icon :is(svg, i),
-.gw-arrow-circle .elementor-icon :is(svg, i) { transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
-.gw-arrow-circle .elementor-icon svg * { transition: stroke .35s ease; }
+.gw-arrow-circle .elementor-icon :is(svg, i) {
+	transition: transform .45s cubic-bezier(.65, 0, .35, 1);
+}
+
+.gw-arrow-circle .elementor-icon svg * {
+	transition: stroke .35s ease;
+}
 
 @media (hover: hover) {
+
 	/* dark blue "Construction Services" panel rows: cyan circle */
-	.gw-wwb-panel .e-con:has(> .e-con > .elementor-widget-icon):hover .elementor-icon { background-color: #00CBFA !important; }
-	.gw-wwb-panel .e-con:has(> .e-con > .elementor-widget-icon):hover .elementor-icon :is(svg, i) { transform: rotate(-45deg) !important; }
+	.gw-wwb-panel .e-con:has(> .e-con > .elementor-widget-icon):hover .elementor-icon {
+		background-color: #00CBFA !important;
+	}
+
+	.gw-wwb-panel .e-con:has(> .e-con > .elementor-widget-icon):hover .elementor-icon :is(svg, i) {
+		transform: rotate(-45deg) !important;
+	}
+
 	/* light numbered list rows: brand-blue circle, white arrow */
-	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon { background-color: #0074BE !important; border-color: #0074BE !important; }
-	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon :is(svg, i) { transform: rotate(-45deg) !important; }
-	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon svg [stroke] { stroke: #FFFFFF !important; }
-	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon i { color: #FFFFFF !important; }
+	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon {
+		background-color: #0074BE !important;
+		border-color: #0074BE !important;
+	}
+
+	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon :is(svg, i) {
+		transform: rotate(-45deg) !important;
+	}
+
+	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon svg [stroke] {
+		stroke: #FFFFFF !important;
+	}
+
+	.e-con:has(> .gw-arrow-circle):hover .gw-arrow-circle .elementor-icon i {
+		color: #FFFFFF !important;
+	}
+
 	/* project cards (whole card is the link): cyan circle, diagonal arrow */
-	a.gw-card-link:hover .gw-card-btn__icon { background-color: #00CBFA !important; }
-	a.gw-card-link:hover .gw-card-btn__arrow img { transform: rotate(-45deg); }
+	a.gw-card-link:hover .gw-card-btn__icon {
+		background-color: #00CBFA !important;
+	}
+
+	a.gw-card-link:hover .gw-card-btn__arrow img {
+		transform: rotate(-45deg);
+	}
 }
 
 /* ---------------------------------------------------------------------------------------------
    Projects sector filter pills: same left-to-right fill as the buttons.
    --------------------------------------------------------------------------------------------- */
-.gw-tax-pills .e-filter-item { position: relative; isolation: isolate; overflow: hidden; transition: color .2s ease .12s, border-color .3s ease; }
-.gw-tax-pills .e-filter-item::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #0074BE;
-	clip-path: inset(0 100% 0 0 round 1000px); transition: clip-path .45s cubic-bezier(.65, 0, .35, 1); }
-.gw-tax-pills .e-filter-item[aria-pressed="true"]::before { clip-path: inset(0 0 0 0 round 0px); }
+.gw-tax-pills .e-filter-item {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	transition: color .2s ease .12s, border-color .3s ease;
+}
+
+.gw-tax-pills .e-filter-item::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: #0074BE;
+	clip-path: inset(0 100% 0 0 round 1000px);
+	transition: clip-path .45s cubic-bezier(.65, 0, .35, 1);
+}
+
+.gw-tax-pills .e-filter-item[aria-pressed="true"]::before {
+	clip-path: inset(0 0 0 0 round 0px);
+}
+
 @media (hover: hover) {
-	.gw-tax-pills .e-filter-item:hover { color: #FFFFFF; border-color: #0074BE; }
-	.gw-tax-pills .e-filter-item:hover::before { clip-path: inset(0 0 0 0 round 0px); }
+	.gw-tax-pills .e-filter-item:hover {
+		color: #FFFFFF;
+		border-color: #0074BE;
+	}
+
+	.gw-tax-pills .e-filter-item:hover::before {
+		clip-path: inset(0 0 0 0 round 0px);
+	}
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -1021,6 +1110,10 @@ a.gw-card-link:focus-visible {
    --------------------------------------------------------------------------------------------- */
 .gw-text-fill-on {
 	background-image: linear-gradient(90deg, var(--gw-fill-to, #000) calc(var(--gw-fill, 0) * 1% - 6%), var(--gw-fill-from, #8A8A8A) calc(var(--gw-fill, 0) * 1%));
-	-webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent;
-	-webkit-box-decoration-break: slice; box-decoration-break: slice;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent !important;
+	-webkit-text-fill-color: transparent;
+	-webkit-box-decoration-break: slice;
+	box-decoration-break: slice;
 }
