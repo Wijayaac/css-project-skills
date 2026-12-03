@@ -356,19 +356,24 @@
 	color: #000;
 }
 
-/* Testimonial card: featured = blue (class added by post_class filter) */
-.e-loop-item.gw-featured .gw-tcard {
-	background-color: #2B71B8 !important;
-	border-color: rgba(255, 255, 255, .15) !important;
+/* Testimonial loop card (homepage): grey by default, blue on hover like the testimonials page slides */
+.gw-tcard,
+.gw-tcard .elementor-heading-title,
+.gw-tcard .elementor-widget-text-editor {
+	transition: background-color .3s ease, color .3s ease;
 }
 
-.e-loop-item.gw-featured .gw-tcard .elementor-heading-title,
-.e-loop-item.gw-featured .gw-tcard .elementor-widget-text-editor {
+.e-loop-item .gw-tcard:is(:hover, :focus-within) {
+	background-color: #0074BE !important;
+}
+
+.e-loop-item .gw-tcard:is(:hover, :focus-within) .elementor-heading-title,
+.e-loop-item .gw-tcard:is(:hover, :focus-within) .elementor-widget-text-editor {
 	color: #fff !important;
 }
 
-.e-loop-item.gw-featured .gw-tcard .gw-quote-mark .elementor-heading-title {
-	color: rgba(255, 255, 255, .07) !important;
+.e-loop-item .gw-tcard:is(:hover, :focus-within) .gw-quote-mark .elementor-heading-title {
+	color: rgba(255, 255, 255, .22) !important;
 }
 
 /* Project cards: whole card hover */
